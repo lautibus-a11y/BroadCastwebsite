@@ -4,20 +4,19 @@
 
 // --- PROYECTOS DATA ---
 const PROJECTS_DATA = [
-  // 1. Paginas Web (Primeros en Todo y en Paginas web)
+  // 1. Páginas Web (Últimas primero)
+  { id: 26, title: 'Cartelería Digital Inmobiliaria', category: 'Cartelería Web / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/carteleria-inmobiliaria.jpg', demoUrl: 'https://carteleriaiavanamolina1.vercel.app/' },
   { id: 1, title: 'Sitio web Inmobiliaria', category: 'Portal Inmobiliario / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/Inmobiliaria-Website.webp', demoUrl: 'https://molinaivana.com.ar/' },
   { id: 2, title: 'Marmolería Benjamín', category: 'Web Corporativa / Marmolería', tab: 'web', image: 'public/imagenes-proyectos/Marmoleria-Pagina-web.png', demoUrl: 'https://marmoleria-benjamin.com/' },
   { id: 3, title: 'Página Web Cimes', category: 'Web Corporativa / Aguas', tab: 'web', image: 'public/imagenes-proyectos/Pagina-web-cimes.webp', demoUrl: 'https://paginaweb-cimes-loshermanos.vercel.app/' },
-  { id: 4, title: 'Tienda de Agua Cimes', category: 'E-commerce / Aguas', tab: 'tienda', image: 'public/imagenes-proyectos/Tienda-de-agua-cimes.webp', demoUrl: 'https://tienda-de-agua-lh-cimes-local.vercel.app/' },
   { id: 5, title: 'Maderera web', category: 'Web Corporativa / Carpintería', tab: 'web', image: 'public/imagenes-proyectos/pagina-web-maderera-carpinteria.webp', demoUrl: 'https://pagina-web-maderera.vercel.app/' },
-  { id: 26, title: 'Cartelería Digital Inmobiliaria', category: 'Cartelería Web / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/carteleria-inmobiliaria.jpg', demoUrl: 'https://carteleriaiavanamolina1.vercel.app/' },
 
-  // 2. Sistemas (Prioridad: ERP Marmolería, Gestión de Repartos, Veterinarias, Stock & Caja, Centralización, Actas con IA, Hoja de Ruta)
-  { id: 25, title: 'Sistema ERP para Marmolería', category: 'Software / ERP & Gestión', tab: 'software', image: 'public/imagenes-proyectos/sistema-erp-marmoleria.jpg', demoUrl: '' },
-  { id: 27, title: 'Sistema de Gestión de Repartos', category: 'Software / Logística & Aguas', tab: 'software', image: 'public/imagenes-proyectos/sistema-gestion-repartos-agua.jpg', demoUrl: '' },
-  { id: 28, title: 'Sistema de Gestión Veterinaria', category: 'Software / Salud & Gestión', tab: 'software', image: 'public/imagenes-proyectos/sistema-gestion-veterinarias.jpg', demoUrl: '' },
+  // 2. Sistemas (Últimos primero)
   { id: 29, title: 'Sistema de Stock, Inventario y Caja', category: 'Software / Comercios & POS', tab: 'software', image: 'public/imagenes-proyectos/sistema-stock-inventario-caja.jpg', demoUrl: '' },
-  { id: 5, title: 'Centralización de Cuentas', category: 'Software / Finanzas', tab: 'software', image: 'public/imagenes-proyectos/Sofware de centralizacion de cuenta bancarias y de mercago pago.webp', demoUrl: '' },
+  { id: 28, title: 'Sistema de Gestión Veterinaria', category: 'Software / Salud & Gestión', tab: 'software', image: 'public/imagenes-proyectos/sistema-gestion-veterinarias.jpg', demoUrl: '' },
+  { id: 27, title: 'Sistema de Gestión de Repartos', category: 'Software / Logística & Aguas', tab: 'software', image: 'public/imagenes-proyectos/sistema-gestion-repartos-agua.jpg', demoUrl: '' },
+  { id: 25, title: 'Sistema ERP para Marmolería', category: 'Software / ERP & Gestión', tab: 'software', image: 'public/imagenes-proyectos/sistema-erp-marmoleria.jpg', demoUrl: '' },
+  { id: 30, title: 'Centralización de Cuentas', category: 'Software / Finanzas', tab: 'software', image: 'public/imagenes-proyectos/Sofware de centralizacion de cuenta bancarias y de mercago pago.webp', demoUrl: '' },
   { id: 6, title: 'Generación de Actas con IA', category: 'Software / IA', tab: 'software', image: 'public/imagenes-proyectos/Sfotware de generacion de actas automaticas con IA.webp', demoUrl: '' },
   { id: 7, title: 'Hoja de Ruta Inmobiliaria', category: 'Gestión / Real Estate', tab: 'software', image: 'public/imagenes-proyectos/Hoja-de-ruta-inmobiliaria.webp', demoUrl: 'https://hojaderuta-omega.vercel.app/' },
   { id: 8, title: 'Instituto & Sistema de Gestión', category: 'SaaS / Educación', tab: 'software', image: 'public/imagenes-proyectos/pagina-web-instituto-gestion-educativa.webp', demoUrl: 'https://web-sistema-de-gestion-educativo-ns.vercel.app/' },
@@ -25,8 +24,9 @@ const PROJECTS_DATA = [
   { id: 10, title: 'Ruleta Carousel', category: 'App Web / Marketing & Sorteos', tab: 'software', image: 'public/imagenes-proyectos/app-web-ruleta-carousel.webp', demoUrl: 'https://belleza-by-naomi-ruleta.vercel.app/' },
   { id: 11, title: 'Ruleta Giratoria', category: 'App Web / Marketing & Sorteos', tab: 'software', image: 'public/imagenes-proyectos/app-web-ruleta-giratoria.webp', demoUrl: 'https://ruleta-gs-estetica.vercel.app/' },
 
-  // 3. Tiendas (Prioridad: Tienda de Ropa, Parrilla, Panadería, Tienda de agua, Pizzería, etc.)
+  // 3. Tiendas (Últimas primero)
   { id: 24, title: 'Tienda de Ropa Femenina', category: 'E-commerce / Moda Femenina', tab: 'tienda', image: 'public/imagenes-proyectos/tienda-de-ropa-femenina.jpg', demoUrl: 'https://tiendaderopa-puce.vercel.app/' },
+  { id: 4, title: 'Tienda de Agua Cimes', category: 'E-commerce / Aguas', tab: 'tienda', image: 'public/imagenes-proyectos/Tienda-de-agua-cimes.webp', demoUrl: 'https://tienda-de-agua-lh-cimes-local.vercel.app/' },
   { id: 12, title: 'Parrilla & Menú Digital', category: 'Gastronomía / Grill', tab: 'tienda', image: 'public/imagenes-proyectos/pagina-web-parrilla-menu.webp', demoUrl: 'https://menu-parrilla-restobar.vercel.app' },
   { id: 13, title: 'Panadería & Menú', category: 'Gastronomía / Panadería', tab: 'tienda', image: 'public/imagenes-proyectos/pagina-web-panaderia-menu.webp', demoUrl: 'https://panaderia-we-by-menu.vercel.app/' },
   { id: 14, title: 'Menú Pizzería', category: 'Gastronomía / Menú', tab: 'tienda', image: 'public/imagenes-proyectos/Menu-Pizzeria-tienda-online.webp', demoUrl: 'https://pizzeria-app-silk.vercel.app/' },
