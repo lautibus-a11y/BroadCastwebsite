@@ -43,31 +43,6 @@ const PROJECTS_DATA = [
   { id: 23, title: 'HidroArquitectura', category: 'Diseño & Construcción', tab: 'web', image: 'public/imagenes-proyectos/pagina-web-hidroarquitectura.webp', demoUrl: 'https://hidro-web-three.vercel.app/' }
 ];
 
-// --- TEAM DATA ---
-const TEAM_MEMBERS = [
-  {
-    name: 'Santiago Vega',
-    role: 'Director Creativo',
-    image: 'public/santiago_vega.png',
-    desc: 'Con más de una década liderando proyectos de identidad visual y dirección de arte, Santiago transforma conceptos abstractos en experiencias digitales de alto impacto. Su mirada cinematográfica es el sello creativo que distingue a BroadcastWeb.',
-    tags: ['Dirección de Arte', 'Brand Strategy', 'Motion Design']
-  },
-  {
-    name: 'Valentina Rossi',
-    role: 'Directora de Arquitectura',
-    image: 'public/valentina_rossi.png',
-    desc: 'Especialista en arquitectura de información y sistemas de diseño escalables, Valentina asegura que cada producto no solo luzca impecable, sino que esté construido para perdurar. Lidera la estructuración técnica de cada plataforma con precisión quirúrgica.',
-    tags: ['Information Architecture', 'Design Systems', 'UX Strategy']
-  },
-  {
-    name: 'Lucas Ferrer',
-    role: 'Especialista en Marketing Digital',
-    image: 'public/lucas_ferrer.png',
-    desc: 'Experto en growth hacking, SEO técnico y campañas de performance, Lucas garantiza que cada lanzamiento digital alcance su máximo potencial. Transforma datos en decisiones estratégicas que escalan marcas al siguiente nivel.',
-    tags: ['Growth Strategy', 'SEO Técnico', 'Performance Marketing']
-  }
-];
-
 // --- CHATBOT RESPONSES ---
 const BOT_RESPONSES = [
   {
@@ -123,7 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoader();
   initNavbar();
   initProjects();
-  initTeamSlider();
   initFaq();
   initChatbot();
   initPerformanceObservers();
@@ -271,82 +245,7 @@ function renderProjects() {
   }
 }
 
-// 4. Team Slider
-let currentTeamIdx = 0;
-function initTeamSlider() {
-  const container = document.getElementById('team-slider-card');
-  const prevBtn = document.getElementById('team-prev-btn');
-  const nextBtn = document.getElementById('team-next-btn');
-  const dotsContainer = document.getElementById('team-dots');
-  const countDisplay = document.getElementById('team-count');
-
-  if (!container) return;
-
-  function renderTeamMember(idx) {
-    currentTeamIdx = idx;
-    const m = TEAM_MEMBERS[currentTeamIdx];
-    
-    document.getElementById('team-member-img').src = m.image;
-    document.getElementById('team-member-img').alt = m.name;
-    document.getElementById('team-member-role').textContent = m.role;
-    document.getElementById('team-member-name').textContent = m.name;
-    document.getElementById('team-member-bio').textContent = m.desc;
-    
-    const tagsElem = document.getElementById('team-member-tags');
-    if (tagsElem) {
-      tagsElem.innerHTML = m.tags.map(t => `<span class="team-tag">${t}</span>`).join('');
-    }
-
-    if (dotsContainer) {
-      dotsContainer.innerHTML = TEAM_MEMBERS.map((_, i) => `
-        <div class="team-dot ${i === currentTeamIdx ? 'active' : ''}" data-idx="${i}"></div>
-      `).join('');
-    }
-
-    if (countDisplay) {
-      countDisplay.textContent = `${String(currentTeamIdx + 1).padStart(2, '0')} / ${String(TEAM_MEMBERS.length).padStart(2, '0')}`;
-    }
-  }
-
-  prevBtn?.addEventListener('click', () => {
-    currentTeamIdx = (currentTeamIdx - 1 + TEAM_MEMBERS.length) % TEAM_MEMBERS.length;
-    renderTeamMember(currentTeamIdx);
-  });
-
-  nextBtn?.addEventListener('click', () => {
-    currentTeamIdx = (currentTeamIdx + 1) % TEAM_MEMBERS.length;
-    renderTeamMember(currentTeamIdx);
-  });
-
-  dotsContainer?.addEventListener('click', (e) => {
-    const dot = e.target.closest('.team-dot');
-    if (dot) {
-      renderTeamMember(parseInt(dot.getAttribute('data-idx'), 10));
-    }
-  });
-
-  // Auto slide every 5 seconds (solo si no hay interacción ni está en background)
-  let slideInterval = setInterval(() => {
-    if (!document.hidden) {
-      currentTeamIdx = (currentTeamIdx + 1) % TEAM_MEMBERS.length;
-      renderTeamMember(currentTeamIdx);
-    }
-  }, 5000);
-
-  container.addEventListener('mouseenter', () => clearInterval(slideInterval));
-  container.addEventListener('mouseleave', () => {
-    slideInterval = setInterval(() => {
-      if (!document.hidden) {
-        currentTeamIdx = (currentTeamIdx + 1) % TEAM_MEMBERS.length;
-        renderTeamMember(currentTeamIdx);
-      }
-    }, 5000);
-  });
-
-  renderTeamMember(0);
-}
-
-// 5. FAQ Accordion
+// 4. FAQ Accordion
 function initFaq() {
   const faqList = document.querySelector('.faq-list');
   if (!faqList) return;
