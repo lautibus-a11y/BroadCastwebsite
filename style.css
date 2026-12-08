@@ -307,6 +307,13 @@ h1, h2, h3, h4, .font-heading {
 .mobile-drawer a:hover {
   color: var(--accent);
 }
+.mobile-drawer a.btn-primary {
+  font-size: 1rem;
+  color: var(--bg-dark);
+}
+.mobile-drawer a.btn-primary:hover {
+  color: var(--bg-dark);
+}
 
 /* ==========================================================================
    Hero Section
@@ -505,6 +512,10 @@ h1, h2, h3, h4, .font-heading {
 /* ==========================================================================
    Glass Card & Services
    ========================================================================== */
+.section-dark,
+.section-light {
+  scroll-margin-top: 5.5rem;
+}
 .section-dark {
   background: var(--bg-dark);
   padding: 6rem 1.25rem;
@@ -1050,6 +1061,7 @@ h1, h2, h3, h4, .font-heading {
 .faq-icon {
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   border-radius: 50%;
   border: 1px solid rgba(0,0,0,0.1);
   display: flex;
@@ -1451,10 +1463,10 @@ h1, h2, h3, h4, .font-heading {
    ========================================================================== */
 @media (max-width: 992px) {
   .services-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .service-card.col-span-2 {
-    grid-column: span 1;
+    grid-column: span 2;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -1475,27 +1487,402 @@ h1, h2, h3, h4, .font-heading {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+  }
+
+  /* Header & Navbar */
+  .header-nav {
+    padding: 0.75rem 0.75rem;
+  }
+  .header-nav.scrolled {
+    padding-top: 0.5rem;
+  }
+  .nav-capsule {
+    padding: 0.55rem 0.85rem 0.55rem 1rem;
+  }
+  .nav-logo {
+    gap: 0.55rem;
+    font-size: 1rem;
+  }
+  .nav-logo img {
+    width: 30px;
+    height: 30px;
+  }
   .nav-links, .btn-cta-nav {
     display: none;
   }
   .mobile-menu-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .mobile-drawer {
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+  .mobile-drawer a {
+    font-size: 1.5rem;
+  }
+
+  /* Hero */
+  .hero-section {
+    min-height: 100svh;
+    padding: 6.25rem 1.125rem 3.25rem;
+  }
+  .hero-pill {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 1.35rem;
+  }
+  .hero-title {
+    font-size: clamp(2.1rem, 8.5vw, 3.1rem);
+    line-height: 1.12;
+    margin-bottom: 1.75rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    gap: 0.75rem;
+  }
+  .btn-primary,
+  .btn-secondary {
+    justify-content: center;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  /* Sections & Badges (evitar doble padding horizontal y exceso vertical) */
+  .section-dark,
+  .section-light {
+    padding: 3.5rem 0;
+    scroll-margin-top: 4.75rem;
+  }
+  .section-label-container {
+    margin-bottom: 1.75rem;
+  }
+  .section-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 0.5rem 1.2rem;
+    border-width: 2px;
+    box-shadow: 4px 4px 0px var(--accent);
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Marquees */
+  .marquee-bar {
+    padding: 0.65rem 0;
+  }
+  .marquee-group {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .marquee-item {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+  .marquee-star {
+    width: 14px;
+    height: 14px;
+  }
+  .tech-marquee {
+    padding: 1.4rem 0;
+  }
+  .tech-item {
+    margin: 0 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  /* Services (grilla 2 columnas en mobile) */
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .service-card.col-span-2 {
+    grid-column: span 2;
+  }
+  .service-card {
+    padding: 1.1rem;
+    min-height: auto;
+    border-radius: 1.15rem;
+  }
+  .service-icon {
+    margin-bottom: 0.75rem;
+  }
+  .service-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+  .service-title {
+    font-size: 0.98rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+  }
+  .service-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-bottom: 0.85rem;
+  }
+  .service-link {
+    font-size: 0.8rem;
+  }
+
+  /* Projects & Tabs (grilla 2 columnas en mobile) */
+  .project-tabs-wrap {
+    margin-bottom: 1.5rem;
+  }
+  .project-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.25rem;
+    padding: 0.3rem;
+  }
+  .project-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab-btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .project-card {
+    padding: 0.65rem;
+    border-radius: 1rem;
+  }
+  .project-img-box {
+    border-radius: 0.7rem;
+  }
+  .project-badge {
+    top: 0.35rem;
+    left: 0.35rem;
+    padding: 0.18rem 0.45rem;
+    font-size: 0.58rem;
+    max-width: calc(100% - 0.7rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .project-content {
+    padding-top: 0.6rem;
+    gap: 0.45rem;
+  }
+  .project-name {
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+  .project-cat {
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+  .btn-project-demo,
+  .btn-project-private {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 0.6rem;
+    gap: 0.3rem;
+  }
+  .load-more-wrap {
+    margin-top: 1.75rem;
+  }
+  .btn-load-more {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Process */
+  .process-list {
+    gap: 1rem;
+  }
+  .process-card {
+    padding: 1.35rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+  .process-header {
+    gap: 0.9rem;
   }
   .process-step-num {
-    font-size: 2rem;
+    font-size: 1.85rem;
   }
   .process-step-title {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
   .process-step-desc {
+    margin-top: 0.75rem;
     margin-left: 0;
-    padding-left: 1rem;
+    padding-left: 0.9rem;
+    font-size: 0.93rem;
   }
+
+  /* Stats */
+  .stats-grid {
+    gap: 1.5rem 1rem;
+  }
+  .stat-circle-box {
+    width: 92px;
+    height: 92px;
+    margin-bottom: 0.75rem;
+  }
+  .stat-value {
+    font-size: 1.25rem;
+  }
+  .stat-label {
+    font-size: 0.88rem;
+  }
+  .stat-sublabel {
+    font-size: 0.75rem;
+  }
+
+  /* About */
   .about-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem;
+  }
+  .about-grid {
+    gap: 1.75rem;
+  }
+  .about-heading {
+    font-size: 1.55rem;
+    margin-bottom: 1rem;
+  }
+  .about-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .skill-bar-wrap {
+    margin-bottom: 1rem;
+  }
+  .about-img-box {
+    height: 220px;
+    border-radius: 1.15rem;
+  }
+
+  /* Socials */
+  .socials-row {
+    gap: 0.75rem;
+  }
+  .social-pill {
+    flex: 1 1 140px;
+    justify-content: center;
+    padding: 0.8rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  /* Testimonials */
+  .testimonials-grid {
+    gap: 1rem;
+  }
+  .testimonial-card {
     padding: 1.5rem;
+    border-radius: 1.35rem;
+  }
+  .stars {
+    margin-bottom: 0.85rem;
+  }
+  .testimonial-text {
+    font-size: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  /* FAQ */
+  .faq-list {
+    gap: 0.75rem;
+  }
+  .faq-btn {
+    padding: 1.1rem 1.15rem;
+    font-size: 0.96rem;
+    gap: 0.75rem;
+  }
+  .faq-body {
+    padding: 0.85rem 1.15rem 1.15rem;
+    font-size: 0.92rem;
+  }
+
+  /* Contact */
+  .contact-title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    margin-bottom: 1rem;
+  }
+  .contact-sub {
+    font-size: 0.98rem;
+    margin-bottom: 1.75rem;
+  }
+  .form-input,
+  .form-textarea {
+    padding: 0.95rem 1.15rem;
+    font-size: 16px;
+    border-radius: 0.85rem;
+  }
+  .btn-submit {
+    padding: 1rem;
+    font-size: 1rem;
+    border-radius: 0.85rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 3.5rem 0 2rem;
+  }
+  .footer-grid {
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* Chatbot */
+  .chatbot-container {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  .chatbot-trigger {
+    width: 52px;
+    height: 52px;
+  }
+  .chatbot-window {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 4.75rem;
+    width: auto;
+    max-width: none;
+    height: 70svh;
+    max-height: 520px;
+  }
+  .chat-quick-actions {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .chat-quick-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .chat-input {
+    font-size: 16px;
   }
 }
 

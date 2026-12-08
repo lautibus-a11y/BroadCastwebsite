@@ -159,12 +159,16 @@ function initNavbar() {
 
   if (menuBtn && drawer) {
     menuBtn.addEventListener('click', () => {
-      drawer.classList.toggle('active');
+      const isOpen = drawer.classList.toggle('active');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
     drawer.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         drawer.classList.remove('active');
+        document.body.style.overflow = '';
+        menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
