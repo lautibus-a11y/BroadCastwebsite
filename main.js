@@ -5,6 +5,7 @@
 // --- PROYECTOS DATA ---
 const PROJECTS_DATA = [
   // 1. Páginas Web (Últimas primero)
+  { id: 33, title: 'Portal Inmobiliario', category: 'Web Inmobiliaria / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/inmobiliaria-demo.jpg', demoUrl: 'https://inmobiliariademo-three.vercel.app/' },
   { id: 26, title: 'Cartelería Digital Inmobiliaria', category: 'Cartelería Web / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/carteleria-inmobiliaria.jpg', demoUrl: 'https://carteleriaiavanamolina1.vercel.app/' },
   { id: 1, title: 'Sitio web Inmobiliaria', category: 'Portal Inmobiliario / Real Estate', tab: 'web', image: 'public/imagenes-proyectos/Inmobiliaria-Website.webp', demoUrl: 'https://molinaivana.com.ar/' },
   { id: 2, title: 'Marmolería Benjamín', category: 'Web Corporativa / Marmolería', tab: 'web', image: 'public/imagenes-proyectos/Marmoleria-Pagina-web.png', demoUrl: 'https://marmoleria-benjamin.com/' },
@@ -25,6 +26,8 @@ const PROJECTS_DATA = [
   { id: 11, title: 'Ruleta Giratoria', category: 'App Web / Marketing & Sorteos', tab: 'software', image: 'public/imagenes-proyectos/app-web-ruleta-giratoria.webp', demoUrl: 'https://ruleta-gs-estetica.vercel.app/' },
 
   // 3. Tiendas (Últimas primero)
+  { id: 32, title: 'Concesionaria de Autos', category: 'Catálogo / Automotriz', tab: 'tienda', image: 'public/imagenes-proyectos/concesionaria-de-autos.jpg', demoUrl: 'https://tiendadeautos.vercel.app/' },
+  { id: 31, title: 'Corralón & Catálogo', category: 'Web & Catálogo / Construcción', tab: 'tienda', image: 'public/imagenes-proyectos/corralon-catalogo.jpg', demoUrl: 'https://webycatalogocorralon.vercel.app/' },
   { id: 24, title: 'Tienda de Ropa Femenina', category: 'E-commerce / Moda Femenina', tab: 'tienda', image: 'public/imagenes-proyectos/tienda-de-ropa-femenina.jpg', demoUrl: 'https://tiendaderopa-puce.vercel.app/' },
   { id: 4, title: 'Tienda de Agua Cimes', category: 'E-commerce / Aguas', tab: 'tienda', image: 'public/imagenes-proyectos/Tienda-de-agua-cimes.webp', demoUrl: 'https://tienda-de-agua-lh-cimes-local.vercel.app/' },
   { id: 12, title: 'Parrilla & Menú Digital', category: 'Gastronomía / Grill', tab: 'tienda', image: 'public/imagenes-proyectos/pagina-web-parrilla-menu.webp', demoUrl: 'https://menu-parrilla-restobar.vercel.app' },
